@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Wide Chat Pages",
+  "version": "1.2.0",
+  "description": "Adjust the content width of ChatGPT and Gemini to use browser space more efficiently.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "action": {
+    "default_title": "Adjust chat width",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="popup.css">
+  <title>Wide Chat Pages</title>
+</head>
+<body>
+  <header>
+    <div class="mark">↔</div>
+    <div class="heading">
+      <h1 data-i18n="title">页面宽度</h1>
+      <p id="site" data-i18n="detecting">正在检测当前页面…</p>
+    </div>
+    <select id="language" aria-label="Language">
+      <option value="zh">中文</option>
+      <option value="en">EN</option>
+    </select>
+  </header>
+
+  <main id="controls" hidden>
+    <label class="toggle-row">
+      <span data-i18n="enable">启用宽屏布局</span>
+      <input id="enabled" type="checkbox" checked>
+    </label>
+
+    <section id="width-controls">
+      <div class="value-row">
+        <label for="width" data-i18n="contentWidth">内容占浏览器宽度</label>
+        <output id="value" for="width">76%</output>
+      </div>
+      <input id="width" type="range" min="50" max="100" step="1" value="76">
+      <div class="scale"><span data-i18n="narrow">窄</span><span data-i18n="full">全宽</span></div>
+
+      <div class="presets" aria-label="Width presets">
+        <button data-width="65" data-i18n="comfortable">舒适</button>
+        <button data-width="80" data-i18n="wide">宽屏</button>
+        <button data-width="95" data-i18n="ultrawide">超宽</button>
+      </div>
+    </section>
+
+    <button id="reset" class="reset" data-i18n="reset">恢复网站默认布局</button>
+  </main>
+
+  <p id="unsupported" class="notice" hidden data-i18n="unsupported">请先打开 ChatGPT 或 Gemini 页面，然后再点击此扩展。</p>
+  <footer data-i18n="footer">设置会按网站分别保存在本机</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Wide Chat Test</title></head>
+<body style="margin:0;background:#eef1f5;font-family:sans-serif">
+  <main style="padding:30px">
+    <div class="mx-auto max-w-test w-full" id="conversation" style="max-width:640px;margin:0 auto;background:white;padding:24px;box-sizing:border-box">
+      <h1>模拟聊天页面</h1>
+      <p>此容器模拟 ChatGPT 默认居中的内容区域。</p>
+      <pre style="overflow:auto;background:#111;color:#eee;padding:16px"><code>docker run --name a-very-long-container-name --publish 8080:8080 --volume ./project:/workspace example/image:latest</code></pre>
+    </div>
+  </main>
+  <script>
+    window.chrome = {
+      storage: { local: { get(defaults, callback) { callback(defaults); } } },
+      runtime: { onMessage: { addListener(listener) { window.testMessage = listener; } } }
+    };
+  </script>
+  <script src="../content.js"></script>
+</body>
+</html>

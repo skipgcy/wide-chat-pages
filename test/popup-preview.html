@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><link rel="stylesheet" href="../popup.css"><title>Popup Preview</title>
+</head>
+<body>
+  <header><div class="mark">↔</div><div><h1>页面宽度</h1><p id="site">正在检测当前页面…</p></div></header>
+  <main id="controls" hidden>
+    <label class="toggle-row"><span>启用宽屏布局</span><input id="enabled" type="checkbox" checked></label>
+    <section id="width-controls"><div class="value-row"><label for="width">内容占浏览器宽度</label><output id="value" for="width">76%</output></div>
+      <input id="width" type="range" min="50" max="100" step="1" value="76"><div class="scale"><span>窄</span><span>全宽</span></div>
+      <div class="presets"><button data-width="65">舒适</button><button data-width="80">宽屏</button><button data-width="95">超宽</button></div>
+    </section>
+  </main>
+  <p id="unsupported" class="notice" hidden></p><footer>设置会按网站分别保存在本机</footer>
+  <script>
+    window.chrome = {
+      tabs: {
+        query(_query, callback) { callback([{ id: 1, url: 'https://chatgpt.com/' }]); },
+        sendMessage() { return Promise.resolve(); }
+      },
+      scripting: { executeScript() { return Promise.resolve(); } },
+      storage: { local: { get(defaults, callback) { callback(defaults); }, set() {} } }
+    };
+  </script>
+  <script src="../popup.js"></script>
+</body>
+</html>
